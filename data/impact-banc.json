@@ -4,109 +4,28 @@
     "Ligue 3",
     "N1"
   ],
-  "updated_at": "2026-12-12T00:10:33.517Z",
+  "updated_at": "2026-12-12T22:58:19.791Z",
   "joueurs": [
     {
-      "id": "8ce05ec6-aeea-4e8e-9d4e-f97f2fbb0d1b",
-      "prenom": "Julien",
-      "nom": "Pujos",
-      "club": "Canet Roussillon FC",
+      "id": "87870bab-c095-47a3-a896-b5b9151fc3a0",
+      "prenom": "Yanis",
+      "nom": "Afkir",
+      "club": "FC Dieppe",
       "niveau": "N1",
-      "poste": "milieu_defensif",
+      "poste": "lateral_droit",
       "points": 6,
       "contributions": [
         {
           "date": "2026-12-05",
-          "adversaire": "UF Touraine",
-          "domicile": true,
+          "adversaire": "COLMAR SRFA",
+          "domicile": false,
           "situation": "à égalité",
           "resultat": "victoire",
           "points": 3
         },
         {
           "date": "2026-12-05",
-          "adversaire": "UF Touraine",
-          "domicile": true,
-          "situation": "à égalité",
-          "resultat": "victoire",
-          "points": 3
-        }
-      ]
-    },
-    {
-      "id": "82bdc239-eb3f-4897-978f-9dabf7ab9f1e",
-      "prenom": "Kemy",
-      "nom": "Amiche",
-      "club": "FC Chambly Oise",
-      "niveau": "N1",
-      "poste": "ailier_droit",
-      "points": 6,
-      "contributions": [
-        {
-          "date": "2026-10-31",
-          "adversaire": "FC MONTLOUIS",
-          "domicile": false,
-          "situation": "à égalité",
-          "resultat": "victoire",
-          "points": 3
-        },
-        {
-          "date": "2026-10-31",
-          "adversaire": "FC MONTLOUIS",
-          "domicile": false,
-          "situation": "à égalité",
-          "resultat": "victoire",
-          "points": 3
-        }
-      ]
-    },
-    {
-      "id": "facb4368-fe16-4a52-b9a3-a9bc2ee2213c",
-      "prenom": "Victor",
-      "nom": "Glaentzlin",
-      "club": "SAS Épinal",
-      "niveau": "N1",
-      "poste": "attaquant",
-      "points": 6,
-      "contributions": [
-        {
-          "date": "2026-11-07",
-          "adversaire": "US PAYS DU VALOIS",
-          "domicile": false,
-          "situation": "à égalité",
-          "resultat": "victoire",
-          "points": 3
-        },
-        {
-          "date": "2026-11-07",
-          "adversaire": "US PAYS DU VALOIS",
-          "domicile": false,
-          "situation": "à égalité",
-          "resultat": "victoire",
-          "points": 3
-        }
-      ]
-    },
-    {
-      "id": "a9dc0f3c-8f11-406a-a9e8-c4b7c0a355ce",
-      "prenom": "Mohamed",
-      "nom": "Ben Fredj",
-      "club": "US Créteil Football",
-      "niveau": "N1",
-      "poste": "attaquant",
-      "points": 6,
-      "contributions": [
-        {
-          "date": "2026-10-03",
-          "adversaire": "SA EPINAL",
-          "domicile": false,
-          "situation": "à égalité",
-          "resultat": "victoire",
-          "points": 3
-        },
-        {
-          "date": "2026-10-03",
-          "adversaire": "SA EPINAL",
+          "adversaire": "COLMAR SRFA",
           "domicile": false,
           "situation": "à égalité",
           "resultat": "victoire",
@@ -169,6 +88,33 @@
       ]
     },
     {
+      "id": "19765bb2-7533-446b-a462-4f9b9c666a11",
+      "prenom": "Simon",
+      "nom": "Cara",
+      "club": "FC Versailles 78",
+      "niveau": "Ligue 3",
+      "poste": "milieu_offensif",
+      "points": 4,
+      "contributions": [
+        {
+          "date": "2026-12-12",
+          "adversaire": "US CONCARNEAU",
+          "domicile": true,
+          "situation": "à égalité",
+          "resultat": "victoire",
+          "points": 3
+        },
+        {
+          "date": "2026-11-21",
+          "adversaire": "F BOURG EN BRESSE P01",
+          "domicile": true,
+          "situation": "menait de 1 but",
+          "resultat": "victoire",
+          "points": 1
+        }
+      ]
+    },
+    {
       "id": "39eb554f-ae3f-4fa2-ba5d-f0b63f110b93",
       "prenom": "Titouan",
       "nom": "Thomas",
@@ -188,25 +134,6 @@
       ]
     },
     {
-      "id": "5021bc96-5f99-4493-af25-f3e832f3e592",
-      "prenom": "Brice",
-      "nom": "Oggad",
-      "club": "AS Cannes",
-      "niveau": "Ligue 3",
-      "poste": "ailier_droit",
-      "points": 3,
-      "contributions": [
-        {
-          "date": "2026-10-31",
-          "adversaire": "VALENCIENNES FC",
-          "domicile": true,
-          "situation": "à égalité",
-          "resultat": "victoire",
-          "points": 3
-        }
-      ]
-    },
-    {
       "id": "35dfe240-3be5-4751-abe7-d01e76ccbe9a",
       "prenom": "Jawed",
       "nom": "Kalai",
@@ -216,46 +143,73 @@
       "points": 2,
       "contributions": [
         {
-          "date": "2026-11-21",
-          "adversaire": "F BOURG EN BRESSE P01",
-          "domicile": true,
-          "situation": "menait de 1 but",
-          "resultat": "victoire",
-          "points": 1
-        },
-        {
           "date": "2026-12-05",
           "adversaire": "PARIS 13 ATLETICO",
           "domicile": false,
           "situation": "à égalité",
           "resultat": "nul",
           "points": 1
+        },
+        {
+          "date": "2026-11-21",
+          "adversaire": "F BOURG EN BRESSE P01",
+          "domicile": true,
+          "situation": "menait de 1 but",
+          "resultat": "victoire",
+          "points": 1
         }
       ]
     },
     {
-      "id": "48d215f1-cd7c-4bbd-b0a1-60f8b26ec857",
-      "prenom": "Erwan",
-      "nom": "Moutault",
-      "club": "Hyères 83 FC",
+      "id": "b419f3d2-5c03-42ee-9975-b005c46c91ae",
+      "prenom": "Khalil",
+      "nom": "Gannoun",
+      "club": "FC Chambly Oise",
       "niveau": "N1",
-      "poste": "ailier_gauche",
+      "poste": "attaquant",
       "points": 2,
       "contributions": [
         {
-          "date": "2026-12-05",
-          "adversaire": "EFC FREJUS ST RAPH",
-          "domicile": false,
-          "situation": "menait de 1 but",
+          "date": "2026-10-17",
+          "adversaire": "FC DIEPPE",
+          "domicile": true,
+          "situation": "était mené 1 but(s)",
           "resultat": "victoire",
           "points": 1
         },
         {
-          "date": "2026-12-05",
-          "adversaire": "EFC FREJUS ST RAPH",
-          "domicile": false,
-          "situation": "menait de 1 but",
+          "date": "2026-10-17",
+          "adversaire": "FC DIEPPE",
+          "domicile": true,
+          "situation": "était mené 1 but(s)",
           "resultat": "victoire",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "e2d77a60-956c-4646-ad74-8cac972a4488",
+      "prenom": "Yassine",
+      "nom": "Haouari",
+      "club": "Entente Feignies Aulnoye FC",
+      "niveau": "N1",
+      "poste": "attaquant",
+      "points": 2,
+      "contributions": [
+        {
+          "date": "2026-11-21",
+          "adversaire": "COLMAR SRFA",
+          "domicile": true,
+          "situation": "était mené 1 but(s)",
+          "resultat": "defaite",
+          "points": 1
+        },
+        {
+          "date": "2026-11-21",
+          "adversaire": "COLMAR SRFA",
+          "domicile": true,
+          "situation": "était mené 1 but(s)",
+          "resultat": "defaite",
           "points": 1
         }
       ]
@@ -288,20 +242,58 @@
       ]
     },
     {
-      "id": "19765bb2-7533-446b-a462-4f9b9c666a11",
-      "prenom": "Simon",
-      "nom": "Cara",
-      "club": "FC Versailles 78",
+      "id": "a2e79dc1-2e15-42ea-b758-02ecc8d07af3",
+      "prenom": "Raphaël",
+      "nom": "Gerbeaud",
+      "club": "AS Cannes",
       "niveau": "Ligue 3",
-      "poste": "milieu_offensif",
+      "poste": "attaquant",
       "points": 1,
       "contributions": [
         {
-          "date": "2026-11-21",
+          "date": "2026-12-12",
           "adversaire": "F BOURG EN BRESSE P01",
           "domicile": true,
           "situation": "menait de 1 but",
           "resultat": "victoire",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "5a602495-0176-4246-b0eb-4accdec2a79e",
+      "prenom": "Souleymane",
+      "nom": "Anne",
+      "club": "FC Fleury 91",
+      "niveau": "Ligue 3",
+      "poste": "attaquant",
+      "points": 1,
+      "contributions": [
+        {
+          "date": "2026-12-12",
+          "adversaire": "VENDEE FC LA ROCHE/YON",
+          "domicile": false,
+          "situation": "menait de 1 but",
+          "resultat": "victoire",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "d2543857-622d-4a99-ab83-9996b2596f5f",
+      "prenom": "Mattheo",
+      "nom": "Guendez",
+      "club": "Paris 13 Atletico",
+      "niveau": "Ligue 3",
+      "poste": "ailier_gauche",
+      "points": 1,
+      "contributions": [
+        {
+          "date": "2026-12-05",
+          "adversaire": "FC VERSAILLES",
+          "domicile": true,
+          "situation": "était mené 1 but(s)",
+          "resultat": "nul",
           "points": 1
         }
       ]
@@ -391,44 +383,6 @@
       ]
     },
     {
-      "id": "de5ea2c3-60a4-4ebf-8015-4854d563b2cd",
-      "prenom": "Hugo",
-      "nom": "Aubourg",
-      "club": "US Orléans",
-      "niveau": "Ligue 3",
-      "poste": "milieu_defensif",
-      "points": 1,
-      "contributions": [
-        {
-          "date": "2026-10-31",
-          "adversaire": "FC VILLEFRANCHE BEAUJOLAIS",
-          "domicile": true,
-          "situation": "était mené 1 but(s)",
-          "resultat": "nul",
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "d2543857-622d-4a99-ab83-9996b2596f5f",
-      "prenom": "Mattheo",
-      "nom": "Guendez",
-      "club": "Paris 13 Atletico",
-      "niveau": "Ligue 3",
-      "poste": "ailier_gauche",
-      "points": 1,
-      "contributions": [
-        {
-          "date": "2026-12-05",
-          "adversaire": "FC VERSAILLES",
-          "domicile": true,
-          "situation": "était mené 1 but(s)",
-          "resultat": "nul",
-          "points": 1
-        }
-      ]
-    },
-    {
       "id": "53edf70c-1535-4cae-a4a3-a0c60db408a3",
       "prenom": "Alexis",
       "nom": "Kabamba",
@@ -469,33 +423,6 @@
           "adversaire": "SC AUBAGNE AIR BEL",
           "domicile": true,
           "situation": "menait 2 but(s)",
-          "resultat": "victoire",
-          "points": 0
-        }
-      ]
-    },
-    {
-      "id": "455425e6-a01a-4ffa-88c1-7ebf0fe20cdd",
-      "prenom": "Pierre-Bertrand",
-      "nom": "Arné",
-      "club": "Bourges",
-      "niveau": "N1",
-      "poste": "ailier_gauche",
-      "points": 0,
-      "contributions": [
-        {
-          "date": "2026-12-05",
-          "adversaire": "Limonest",
-          "domicile": true,
-          "situation": "menait 4 but(s)",
-          "resultat": "victoire",
-          "points": 0
-        },
-        {
-          "date": "2026-12-05",
-          "adversaire": "Limonest",
-          "domicile": true,
-          "situation": "menait 4 but(s)",
           "resultat": "victoire",
           "points": 0
         }
@@ -591,6 +518,33 @@
         {
           "date": "2026-10-31",
           "adversaire": "FCSR HAGUENAU",
+          "domicile": true,
+          "situation": "menait 4 but(s)",
+          "resultat": "victoire",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "455425e6-a01a-4ffa-88c1-7ebf0fe20cdd",
+      "prenom": "Pierre-Bertrand",
+      "nom": "Arné",
+      "club": "Bourges",
+      "niveau": "N1",
+      "poste": "ailier_gauche",
+      "points": 0,
+      "contributions": [
+        {
+          "date": "2026-12-05",
+          "adversaire": "Limonest",
+          "domicile": true,
+          "situation": "menait 4 but(s)",
+          "resultat": "victoire",
+          "points": 0
+        },
+        {
+          "date": "2026-12-05",
+          "adversaire": "Limonest",
           "domicile": true,
           "situation": "menait 4 but(s)",
           "resultat": "victoire",
