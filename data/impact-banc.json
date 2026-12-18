@@ -4,7 +4,7 @@
     "Ligue 3",
     "N1"
   ],
-  "updated_at": "2026-12-17T13:59:54.831Z",
+  "updated_at": "2026-12-18T13:35:28.494Z",
   "joueurs": [
     {
       "id": "87870bab-c095-47a3-a896-b5b9151fc3a0",
@@ -350,25 +350,6 @@
       ]
     },
     {
-      "id": "a2e79dc1-2e15-42ea-b758-02ecc8d07af3",
-      "prenom": "Raphaël",
-      "nom": "Gerbeaud",
-      "club": "AS Cannes",
-      "niveau": "Ligue 3",
-      "poste": "attaquant",
-      "points": 1,
-      "contributions": [
-        {
-          "date": "2026-12-12",
-          "adversaire": "F BOURG EN BRESSE P01",
-          "domicile": true,
-          "situation": "menait de 1 but",
-          "resultat": "victoire",
-          "points": 1
-        }
-      ]
-    },
-    {
       "id": "5a602495-0176-4246-b0eb-4accdec2a79e",
       "prenom": "Souleymane",
       "nom": "Anne",
@@ -468,6 +449,25 @@
           "situation": "à égalité",
           "resultat": "defaite",
           "points": 0
+        }
+      ]
+    },
+    {
+      "id": "a2e79dc1-2e15-42ea-b758-02ecc8d07af3",
+      "prenom": "Raphaël",
+      "nom": "Gerbeaud",
+      "club": "AS Cannes",
+      "niveau": "Ligue 3",
+      "poste": "attaquant",
+      "points": 1,
+      "contributions": [
+        {
+          "date": "2026-12-12",
+          "adversaire": "F BOURG EN BRESSE P01",
+          "domicile": true,
+          "situation": "menait de 1 but",
+          "resultat": "victoire",
+          "points": 1
         }
       ]
     },
