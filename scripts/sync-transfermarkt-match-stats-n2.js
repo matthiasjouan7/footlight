@@ -41,14 +41,31 @@ const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!supabaseKey) { console.error('SUPABASE_SERVICE_ROLE_KEY manquant.'); process.exit(1); }
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-const DIVISION = 'N2';
 const SAISON = '2026-2027';
 const SAISON_ID_TM = '2026';
-const GROUPE = (process.env.GROUPE || 'E').toUpperCase();
-const WETTBEWERB = `FR5${GROUPE}`;
 const LIMITE_MATCHS = parseInt(process.env.LIMITE_MATCHS || '20', 10);
 
-console.log(`Mode : ${DRY_RUN ? 'DRY_RUN (aucune écriture)' : 'ÉCRITURE RÉELLE'} — National 2 groupe ${GROUPE} (wettbewerb=${WETTBEWERB}) via Transfermarkt, limite ${LIMITE_MATCHS} match(s).\n`);
+// Généralisé à N1/N2/Ligue 3 (initialement écrit pour N2 seul — voir
+// diagnostic-transfermarkt-national1-ligue3.js / diagnostic-transfermarkt-
+// ligue3-v2.js : National 1 = wettbewerb FR4<lettre>, confirmé par le titre
+// réel des pages ; Ligue 3 = wettbewerb FR3 (poule unique, sans lettre),
+// confirmé par le titre réel ET la présence d'un vrai rapport de match
+// (contrairement à beaucoup de matchs N2 amateurs, où Transfermarkt n'a
+// souvent aucune composition). calendrier_officiel stocke le groupe de
+// Ligue 3 sous "Unique".
+const DIVISION = (process.env.DIVISION || 'N2').toUpperCase() === 'LIGUE 3' ? 'Ligue 3' : (process.env.DIVISION || 'N2').toUpperCase();
+const GROUPE = (process.env.GROUPE || 'E').toUpperCase();
+const CONFIG_DIVISION = {
+  N1: { wettbewerbPrefixe: 'FR4', urlSlug: 'national-1' },
+  N2: { wettbewerbPrefixe: 'FR5', urlSlug: 'national-2' },
+  'Ligue 3': { wettbewerbPrefixe: 'FR3', urlSlug: 'ligue-3', sansLettreGroupe: true },
+};
+const config = CONFIG_DIVISION[DIVISION];
+if (!config) { console.error(`Division invalide : "${DIVISION}" (attendu N1, N2 ou "Ligue 3").`); process.exit(1); }
+const WETTBEWERB = config.sansLettreGroupe ? config.wettbewerbPrefixe : `${config.wettbewerbPrefixe}${GROUPE}`;
+const URL_SLUG = config.urlSlug;
+
+console.log(`Mode : ${DRY_RUN ? 'DRY_RUN (aucune écriture)' : 'ÉCRITURE RÉELLE'} — ${DIVISION} groupe ${GROUPE} (wettbewerb=${WETTBEWERB}) via Transfermarkt, limite ${LIMITE_MATCHS} match(s).\n`);
 
 // ---- Rapprochement club (même logique que sync-fff-match-stats-n2.js) ----
 // Retire les points AVANT de remplacer le reste des caractères non
@@ -173,7 +190,7 @@ const page = await browser.newPage({ locale: 'fr-FR', userAgent: 'Mozilla/5.0 (W
 
 const matchsTm = []; // { id, url, domicile, exterieur, date }
 for (const journee of journeesAJouer) {
-  const urlJournee = `https://www.transfermarkt.fr/national-2/spieltag/wettbewerb/${WETTBEWERB}/saison_id/${SAISON_ID_TM}/spieltag/${journee}`;
+  const urlJournee = `https://www.transfermarkt.fr/${URL_SLUG}/spieltag/wettbewerb/${WETTBEWERB}/saison_id/${SAISON_ID_TM}/spieltag/${journee}`;
   try {
     await page.goto(urlJournee, { waitUntil: 'networkidle', timeout: 45000 });
   } catch (e) { console.log(`Journée ${journee} : erreur navigation (${e.message.split('\n')[0]}), ignorée.`); continue; }
@@ -194,7 +211,7 @@ for (const journee of journeesAJouer) {
   }
   await page.waitForTimeout(300);
 }
-console.log(`\n${matchsTm.length} match(s) trouvé(s) côté Transfermarkt (National 2 groupe ${GROUPE}, ${journeesAJouer.length} journée(s)).`);
+console.log(`\n${matchsTm.length} match(s) trouvé(s) côté Transfermarkt (${DIVISION} groupe ${GROUPE}, ${journeesAJouer.length} journée(s)).`);
 
 // ---- 2. Pour chaque match : charge la page, vérifie que c'est bien terminé, extrait titre/date/score ----
 const infosDetaillees = [];
@@ -575,7 +592,7 @@ for (const m of matchsAsynchroniser) {
 }
 await browser.close();
 
-console.log(`\n========== Résumé (National 2 groupe ${GROUPE}, source Transfermarkt) ==========`);
+console.log(`\n========== Résumé (${DIVISION} groupe ${GROUPE}, source Transfermarkt) ==========`);
 console.log(`${matchsAsynchroniser.length} match(s) traité(s), ${totalMaj} mise(s) à jour ${DRY_RUN ? 'proposée(s)' : 'effectuée(s)'}, ${totalAmbigus} ambiguïté(s) ignorée(s), ${totalNonTrouves} joueur(s) Transfermarkt non retrouvé(s) côté FootLight.`);
 console.log('Note : les minutes sont approximatives (arrondies depuis une position sur une timeline de 90 min), Transfermarkt n\'exposant jamais la minute exacte en texte brut.');
 if (DRY_RUN) console.log('DRY_RUN : rien n\'a été écrit. Relancer avec DRY_RUN=false pour écrire réellement.');

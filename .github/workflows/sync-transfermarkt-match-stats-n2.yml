@@ -1,13 +1,19 @@
-name: Sync stats de match Transfermarkt -> matchs_joueur (National 2, DRY_RUN par défaut)
+name: Sync stats de match Transfermarkt -> matchs_joueur (DRY_RUN par défaut)
 
 on:
   workflow_dispatch:
     inputs:
-      groupe:
-        description: "Groupe National 2 (A-H)"
+      division:
+        description: "Division"
         required: true
         type: choice
-        options: ["A", "B", "C", "D", "E", "F", "G", "H"]
+        options: ["N1", "N2", "Ligue 3"]
+        default: "N2"
+      groupe:
+        description: "Groupe (A-C pour N1, A-H pour N2, \"Unique\" pour Ligue 3)"
+        required: true
+        type: string
+        default: "A"
       limite_matchs:
         description: "Nombre maximum de matchs traités ce run"
         required: false
@@ -40,6 +46,7 @@ jobs:
       - name: Synchroniser
         working-directory: scripts
         env:
+          DIVISION: ${{ inputs.division }}
           GROUPE: ${{ inputs.groupe }}
           LIMITE_MATCHS: ${{ inputs.limite_matchs }}
           DRY_RUN: ${{ inputs.write == true && 'false' || 'true' }}
