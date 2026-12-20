@@ -54,7 +54,12 @@ const LIMITE_MATCHS = parseInt(process.env.LIMITE_MATCHS || '20', 10);
 // souvent aucune composition). calendrier_officiel stocke le groupe de
 // Ligue 3 sous "Unique".
 const DIVISION = (process.env.DIVISION || 'N2').toUpperCase() === 'LIGUE 3' ? 'Ligue 3' : (process.env.DIVISION || 'N2').toUpperCase();
-const GROUPE = (process.env.GROUPE || 'E').toUpperCase();
+// Lettre de groupe (N1/N2) -> toute en majuscule ("a" -> "A") ; mais
+// calendrier_officiel stocke le groupe de Ligue 3 sous "Unique" (une seule
+// majuscule initiale) — un .toUpperCase() uniforme donnait "UNIQUE",
+// recherche base qui ne matchait donc jamais rien (0 journée trouvée).
+const GROUPE_BRUT = process.env.GROUPE || 'E';
+const GROUPE = GROUPE_BRUT.length === 1 ? GROUPE_BRUT.toUpperCase() : GROUPE_BRUT.charAt(0).toUpperCase() + GROUPE_BRUT.slice(1).toLowerCase();
 const CONFIG_DIVISION = {
   N1: { wettbewerbPrefixe: 'FR4', urlSlug: 'national-1' },
   N2: { wettbewerbPrefixe: 'FR5', urlSlug: 'national-2' },
