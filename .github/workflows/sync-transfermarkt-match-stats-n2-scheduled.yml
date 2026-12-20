@@ -1,4 +1,4 @@
-name: Sync stats de match Transfermarkt -> matchs_joueur (National 2, automatique)
+name: Sync stats de match Transfermarkt -> matchs_joueur (automatique)
 
 on:
   schedule:
@@ -7,11 +7,18 @@ on:
     # et diagnostic-fff-portee-blocage.js : blocage anti-bot FFF).
     #
     # Contrairement à sync-fff-match-stats-n2-scheduled.yml (matrice, 8
-    # groupes en parallèle), les 8 groupes sont traités ICI de façon
+    # groupes en parallèle), les groupes sont traités ICI de façon
     # SÉQUENTIELLE dans un seul job : des exécutions en parallèle contre
     # transfermarkt.fr ont provoqué un ralentissement/blocage transitoire
     # (pages chargées mais vides de liens de match) lors des tests de ce
     # pipeline — voir l'historique des runs de sync-transfermarkt-match-stats-n2.yml.
+    #
+    # Étendu à N1 (FR4<lettre>) et Ligue 3 (FR3, poule unique) en plus de N2
+    # (FR5<lettre>) : lequipe.fr et epreuves.fff.fr, seules autres sources
+    # pour ces 2 divisions, sont bloqués sans interruption depuis des mois —
+    # voir diagnostic-transfermarkt-national1-ligue3.js /
+    # diagnostic-transfermarkt-fr3-verif.js (codes confirmés, compositions
+    # réellement exploitables sur Transfermarkt pour les 2).
     - cron: "30 7 * * *"
   workflow_dispatch: {}
 
@@ -33,14 +40,21 @@ jobs:
         working-directory: scripts
         run: npx playwright install --with-deps chromium
 
-      - name: Synchroniser les 8 groupes (séquentiel)
+      - name: Synchroniser N1, N2 et Ligue 3 (séquentiel)
         working-directory: scripts
         env:
           LIMITE_MATCHS: "30"
           DRY_RUN: "false"
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          for GROUPE in A B C D E F G H; do
-            echo "########## Groupe $GROUPE ##########"
-            GROUPE=$GROUPE node sync-transfermarkt-match-stats-n2.js || echo "Groupe $GROUPE : échec, on continue avec le suivant."
+          for GROUPE in A B C; do
+            echo "########## N1 groupe $GROUPE ##########"
+            DIVISION=N1 GROUPE=$GROUPE node sync-transfermarkt-match-stats-n2.js || echo "N1 groupe $GROUPE : échec, on continue avec le suivant."
           done
+          for GROUPE in A B C D E F G H; do
+            echo "########## N2 groupe $GROUPE ##########"
+            DIVISION=N2 GROUPE=$GROUPE node sync-transfermarkt-match-stats-n2.js || echo "N2 groupe $GROUPE : échec, on continue avec le suivant."
+          done
+          echo "########## Ligue 3 ##########"
+          DIVISION="Ligue 3" GROUPE=Unique node sync-transfermarkt-match-stats-n2.js || echo "Ligue 3 : échec."
+
