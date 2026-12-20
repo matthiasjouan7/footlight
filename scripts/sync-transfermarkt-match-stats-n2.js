@@ -46,10 +46,9 @@ const SAISON = '2026-2027';
 const SAISON_ID_TM = '2026';
 const GROUPE = (process.env.GROUPE || 'E').toUpperCase();
 const WETTBEWERB = `FR5${GROUPE}`;
-const NB_JOURNEES = parseInt(process.env.NB_JOURNEES || '3', 10);
 const LIMITE_MATCHS = parseInt(process.env.LIMITE_MATCHS || '20', 10);
 
-console.log(`Mode : ${DRY_RUN ? 'DRY_RUN (aucune écriture)' : 'ÉCRITURE RÉELLE'} — National 2 groupe ${GROUPE} (wettbewerb=${WETTBEWERB}) via Transfermarkt, ${NB_JOURNEES} journée(s), limite ${LIMITE_MATCHS} match(s).\n`);
+console.log(`Mode : ${DRY_RUN ? 'DRY_RUN (aucune écriture)' : 'ÉCRITURE RÉELLE'} — National 2 groupe ${GROUPE} (wettbewerb=${WETTBEWERB}) via Transfermarkt, limite ${LIMITE_MATCHS} match(s).\n`);
 
 // ---- Rapprochement club (même logique que sync-fff-match-stats-n2.js) ----
 // Retire les points AVANT de remplacer le reste des caractères non
@@ -149,12 +148,31 @@ function prenomsCorrespondent(a, b) {
   return na === nb || distanceLevenshtein(na, nb) <= 1;
 }
 
+// ---- 0. Détermine les journées déjà jouées (calendrier_officiel) ----
+// Remplace l'ancienne boucle fixe "journée 1 à NB_JOURNEES" : exécuté
+// chaque jour depuis septembre, ce script ne vérifiait donc QUE les 3
+// premières journées de la saison, sans jamais avancer — la cause
+// principale du retard constaté en décembre (436 matchs N2 jamais
+// synchronisés). Reprend le même principe que sync-lequipe-match-stats-auto.js :
+// la source de vérité sur "quelles journées sont déjà jouées" est
+// calendrier_officiel (date_match <= aujourd'hui), pas un compteur fixe.
+const { data: calendrier, error: errCal } = await supabase
+  .from('calendrier_officiel')
+  .select('id, equipe_domicile, equipe_exterieur, date_match, journee')
+  .eq('division', DIVISION).eq('groupe', GROUPE).eq('saison', SAISON);
+if (errCal) { console.error('Erreur lecture calendrier_officiel :', errCal.message); process.exit(1); }
+const AUJOURD_HUI_DEBUT = new Date().toISOString().slice(0, 10);
+const journeesAJouer = [...new Set((calendrier || []).filter((c) => c.date_match <= AUJOURD_HUI_DEBUT).map((c) => c.journee))]
+  .filter((j) => j != null)
+  .sort((a, b) => a - b);
+console.log(`${journeesAJouer.length} journée(s) déjà jouée(s) à vérifier : ${journeesAJouer.join(', ') || '(aucune)'}\n`);
+
 // ---- 1. Découvre les matchs joués (parcourt les journées de la page spieltag) ----
 const browser = await chromium.launch(process.env.PW_EXECUTABLE_PATH ? { executablePath: process.env.PW_EXECUTABLE_PATH } : {});
 const page = await browser.newPage({ locale: 'fr-FR', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36' });
 
 const matchsTm = []; // { id, url, domicile, exterieur, date }
-for (let journee = 1; journee <= NB_JOURNEES; journee++) {
+for (const journee of journeesAJouer) {
   const urlJournee = `https://www.transfermarkt.fr/national-2/spieltag/wettbewerb/${WETTBEWERB}/saison_id/${SAISON_ID_TM}/spieltag/${journee}`;
   try {
     await page.goto(urlJournee, { waitUntil: 'networkidle', timeout: 45000 });
@@ -176,7 +194,7 @@ for (let journee = 1; journee <= NB_JOURNEES; journee++) {
   }
   await page.waitForTimeout(300);
 }
-console.log(`\n${matchsTm.length} match(s) trouvé(s) côté Transfermarkt (National 2 groupe ${GROUPE}, ${NB_JOURNEES} journée(s)).`);
+console.log(`\n${matchsTm.length} match(s) trouvé(s) côté Transfermarkt (National 2 groupe ${GROUPE}, ${journeesAJouer.length} journée(s)).`);
 
 // ---- 2. Pour chaque match : charge la page, vérifie que c'est bien terminé, extrait titre/date/score ----
 const infosDetaillees = [];
@@ -195,11 +213,7 @@ for (const m of matchsTm) {
 }
 
 // ---- 3. Rapproche chaque match à une ligne calendrier_officiel existante ----
-const { data: calendrier, error: errCal } = await supabase
-  .from('calendrier_officiel')
-  .select('id, equipe_domicile, equipe_exterieur, date_match')
-  .eq('division', DIVISION).eq('groupe', GROUPE).eq('saison', SAISON);
-if (errCal) { console.error('Erreur lecture calendrier_officiel :', errCal.message); await browser.close(); process.exit(1); }
+// (calendrier déjà chargé à l'étape 0 pour déterminer les journées jouées)
 
 // Transfermarkt abrège certains mois avec un point ("5 sept. 2026") et
 // écrit les autres en toutes lettres ("29 août 2026") — couvre les deux

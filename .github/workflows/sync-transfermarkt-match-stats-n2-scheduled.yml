@@ -36,7 +36,6 @@ jobs:
       - name: Synchroniser les 8 groupes (séquentiel)
         working-directory: scripts
         env:
-          NB_JOURNEES: "3"
           LIMITE_MATCHS: "30"
           DRY_RUN: "false"
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

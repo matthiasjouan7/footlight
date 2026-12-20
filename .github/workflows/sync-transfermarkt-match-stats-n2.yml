@@ -8,11 +8,6 @@ on:
         required: true
         type: choice
         options: ["A", "B", "C", "D", "E", "F", "G", "H"]
-      nb_journees:
-        description: "Nombre de journées à parcourir (depuis la journée 1)"
-        required: false
-        type: string
-        default: "3"
       limite_matchs:
         description: "Nombre maximum de matchs traités ce run"
         required: false
@@ -46,7 +41,6 @@ jobs:
         working-directory: scripts
         env:
           GROUPE: ${{ inputs.groupe }}
-          NB_JOURNEES: ${{ inputs.nb_journees }}
           LIMITE_MATCHS: ${{ inputs.limite_matchs }}
           DRY_RUN: ${{ inputs.write == true && 'false' || 'true' }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
