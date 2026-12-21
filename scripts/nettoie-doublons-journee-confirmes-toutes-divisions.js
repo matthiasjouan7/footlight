@@ -72,6 +72,7 @@ const CLUB_SYNONYMES_COMPLETS = {
   'gfa rv': { mots: ['rumilly', 'vallieres'], elargi: false },
   'et fosseenne s': { mots: ['fos', 'mer'], elargi: false },
   beaucairois: { mots: ['beaucaire'], elargi: false },
+  cf: { mots: ['france'], elargi: false },
 };
 const CLUB_PAIRES_DISTINCTES = new Set([
   ['apm metz', 'metz'].sort().join('|'),
