@@ -167,6 +167,14 @@ const CLUB_SYNONYMES_COMPLETS = {
   // doublon calendrier (constaté : calendrier_officiel_id=3516, doublon de
   // 1611).
   beaucairois: { mots: ['beaucaire'], elargi: false },
+  // "RACING CLUB FRANCE" (officiel, N1 groupe A) / "Racing CF" (lequipe.fr)
+  // — "racing" et "club" sont tous deux des mots génériques filtrés par
+  // clubWords, donc le nom officiel se réduit à "france" quand l'abréviation
+  // lequipe.fr se réduit à "cf" : plus aucun mot en commun. Sans ce
+  // synonyme, chaque journée impliquant ce club crée un doublon calendrier
+  // (constaté : calendrier_officiel_id 3343/3425/3496/3529/3544, doublons
+  // de 15/21/27/38/42).
+  cf: { mots: ['france'], elargi: false },
 };
 const CLUB_PAIRES_DISTINCTES = new Set([
   ['apm metz', 'metz'].sort().join('|'),
