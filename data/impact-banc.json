@@ -4,7 +4,7 @@
     "Ligue 3",
     "N1"
   ],
-  "updated_at": "2026-12-24T14:38:49.171Z",
+  "updated_at": "2026-12-25T14:42:59.857Z",
   "joueurs": [
     {
       "id": "87870bab-c095-47a3-a896-b5b9151fc3a0",
@@ -426,6 +426,25 @@
       ]
     },
     {
+      "id": "d40d414f-9be7-4037-abd5-a5073107c30e",
+      "prenom": "Jules",
+      "nom": "Varvat",
+      "club": "US Concarneau",
+      "niveau": "Ligue 3",
+      "poste": "attaquant",
+      "points": 1,
+      "contributions": [
+        {
+          "date": "2026-11-07",
+          "adversaire": "FC FLEURY 91",
+          "domicile": true,
+          "situation": "menait de 1 but",
+          "resultat": "victoire",
+          "points": 1
+        }
+      ]
+    },
+    {
       "id": "d8ec40b4-51f5-43b9-89b6-541c9e46dfe1",
       "prenom": "Clément",
       "nom": "Rodrigues",
@@ -468,25 +487,6 @@
           "situation": "à égalité",
           "resultat": "defaite",
           "points": 0
-        }
-      ]
-    },
-    {
-      "id": "d40d414f-9be7-4037-abd5-a5073107c30e",
-      "prenom": "Jules",
-      "nom": "Varvat",
-      "club": "US Concarneau",
-      "niveau": "Ligue 3",
-      "poste": "attaquant",
-      "points": 1,
-      "contributions": [
-        {
-          "date": "2026-11-07",
-          "adversaire": "FC FLEURY 91",
-          "domicile": true,
-          "situation": "menait de 1 but",
-          "resultat": "victoire",
-          "points": 1
         }
       ]
     },
